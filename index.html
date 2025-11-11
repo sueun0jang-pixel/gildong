@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>길동이의 코딩 일기</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>길동이의 코딩 일기</h1>
+            <div class="header-controls">
+                <div class="font-size-controls">
+                    <button id="fontDecrease" class="font-size-btn" aria-label="폰트 크기 감소">A-</button>
+                    <button id="fontReset" class="font-size-btn" aria-label="폰트 크기 초기화">A</button>
+                    <button id="fontIncrease" class="font-size-btn" aria-label="폰트 크기 증가">A+</button>
+                </div>
+                <button id="darkModeToggle" class="dark-mode-btn" aria-label="다크모드 전환">
+                    <span class="dark-mode-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">홈</a></li>
+                <li><a href="#">일기쓰기</a></li>
+                <li><a href="#">목록</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="diary-form">
+            <h2>일기 작성</h2>
+            <form id="diaryForm">
+                <div class="form-group">
+                    <label for="title">제목</label>
+                    <input type="text" id="title" name="title" placeholder="일기 제목을 입력하세요" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="date">날짜</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="content">내용</label>
+                    <textarea id="content" name="content" rows="10" placeholder="오늘의 일기를 작성해보세요" required></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit">저장하기</button>
+                    <button type="reset">초기화</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="diary-list">
+            <h2>저장된 일기 목록</h2>
+            <div id="diaryListContainer">
+                <p class="empty-message">저장된 일기가 없습니다.</p>
+            </div>
+        </section>
+
+        <!-- 일기 상세 보기 모달 -->
+        <div id="diaryModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 id="modalTitle"></h2>
+                <p class="modal-date" id="modalDate"></p>
+                <div class="modal-body" id="modalContent"></div>
+                <div class="modal-actions">
+                    <button id="deleteDiary" class="delete-btn">삭제하기</button>
+                    <button id="closeModal" class="close-btn">닫기</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
+
